@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SCADA 도면 자동 변환기</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>AutoCAD → SCADA 디자이너 변환기</h1>
+        <p>
+          DXF/DWG 파일을 업로드하면 텍스트/엔티티 패턴을 분석해 탱크, 수조, 송풍기,
+          펌프, 배관 아이콘으로 구성된 SCADA 스타일 P&ID 이미지를 생성합니다.
+        </p>
+      </header>
+
+      <section class="panel upload-panel">
+        <h2>1) 도면 파일 업로드</h2>
+        <input id="cadFile" type="file" accept=".dxf,.dwg,.txt" />
+        <div class="actions">
+          <button id="analyzeBtn">파일 분석</button>
+          <button id="sampleBtn" class="secondary">샘플 데이터로 테스트</button>
+        </div>
+        <small>
+          ※ 브라우저 환경 특성상 DWG 바이너리는 텍스트 추출이 제한될 수 있습니다. DXF를
+          권장합니다.
+        </small>
+      </section>
+
+      <section class="panel result-panel">
+        <h2>2) 분석 결과</h2>
+        <pre id="analysisLog">분석 대기 중...</pre>
+      </section>
+
+      <section class="panel canvas-panel">
+        <div class="canvas-header">
+          <h2>3) SCADA 이미지</h2>
+          <button id="downloadBtn" disabled>PNG 다운로드</button>
+        </div>
+        <div class="canvas-wrap">
+          <svg id="scadaCanvas" viewBox="0 0 1400 900" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
