@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCADA 도면 분석기 (Python/OpenCV)</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main class="container">
+    <h1>SCADA 도면 분석기 (Python/OpenCV)</h1>
+    <p class="desc">도면 이미지 업로드 → 서버(OpenCV) 분석 → SCADA 스타일 결과 생성</p>
+
+    <section class="card controls">
+      <input id="fileInput" type="file" accept="image/*" />
+      <button id="analyzeBtn">분석 실행</button>
+      <p id="status">대기 중</p>
+    </section>
+
+    <section class="grid">
+      <article class="card"><h2>원본</h2><img id="srcPreview" alt="원본" /></article>
+      <article class="card"><h2>SCADA 결과</h2><img id="resultPreview" alt="결과" /></article>
+    </section>
+
+    <section class="card">
+      <h2>검출 장치</h2>
+      <ul id="deviceList"></ul>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

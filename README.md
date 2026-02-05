@@ -1,24 +1,30 @@
-# SCADA 도면 자동 변환 사이트
+# SCADA 도면 자동 분석/디자인 (Python + OpenCV)
 
-AutoCAD에서 내보낸 도면 이미지(PNG/JPG)를 업로드하면,
-브라우저에서 도형 기반 분석으로 장치 후보를 찾고 SCADA 스타일 결과 이미지를 생성합니다.
+이 프로젝트는 AutoCAD 도면 이미지를 업로드하면,
+Python(OpenCV) 서버에서 장치 후보를 분석해 SCADA 스타일 결과 이미지를 생성합니다.
 
-## 주요 기능
-- 이미지 업로드
-- 탱크 / 수조 / 송풍기 / 펌프 / 배관 후보 자동 분류
-- 장치 위치/크기 리스트 제공
-- SCADA 테마 결과 캔버스 렌더링
-- 결과 PNG 다운로드
+## 왜 Python 기반인가?
+이전 브라우저-only 분석보다 OpenCV 전처리/윤곽선 분석이 안정적이라
+도면 노이즈/해상도 변화 대응이 더 좋습니다.
 
-## 실행 방법
-별도 백엔드 설치 없이 정적 파일로 동작합니다.
+## 기능
+- 도면 이미지 업로드
+- 탱크/수조/송풍기/펌프/배관 후보 분류
+- 위치/크기/신뢰점수(score) 반환
+- SCADA 스타일 결과 이미지 렌더링
 
+## 실행
 ```bash
-python -m http.server 8000
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python backend/app.py
 ```
 
-브라우저에서 `http://localhost:8000` 접속 후 사용하세요.
+접속: `http://localhost:8000`
 
-## 참고
-현재 분석 엔진은 픽셀 연결요소 + 형상 휴리스틱 방식입니다.
-실무 정밀도가 필요하면 딥러닝 검출 모델 또는 심볼 템플릿 매칭을 추가하는 것을 권장합니다.
+## 파일 구조
+- `backend/app.py`: 분석 API + SCADA 렌더링
+- `templates/index.html`: UI
+- `static/app.js`: 업로드/분석 요청/결과 렌더
+- `static/style.css`: 대시보드 스타일
