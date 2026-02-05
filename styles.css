@@ -1,0 +1,119 @@
+:root {
+  color-scheme: dark;
+  --bg: #111820;
+  --panel: #1f2a36;
+  --ink: #eaf2ff;
+  --sub: #adc4e0;
+  --accent: #35b0ff;
+  --line: #33495f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Pretendard", "Noto Sans KR", Arial, sans-serif;
+  background: radial-gradient(circle at top, #1b2632, #0f151d 65%);
+  color: var(--ink);
+}
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+header {
+  margin-bottom: 1rem;
+}
+
+h1,
+h2 {
+  margin: 0.3rem 0;
+}
+
+p {
+  color: var(--sub);
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+input[type="file"] {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: #121a23;
+  color: var(--sub);
+}
+
+.actions {
+  margin-top: 0.8rem;
+  display: flex;
+  gap: 0.6rem;
+}
+
+button {
+  border: none;
+  background: var(--accent);
+  color: #011422;
+  font-weight: 700;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #395064;
+  color: var(--ink);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+pre {
+  margin: 0;
+  white-space: pre-wrap;
+  background: #101822;
+  border: 1px solid #2a3d52;
+  border-radius: 10px;
+  min-height: 110px;
+  padding: 0.8rem;
+  color: #c8def6;
+}
+
+.canvas-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.canvas-wrap {
+  margin-top: 0.6rem;
+  border: 1px solid #2b455f;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0a111a;
+}
+
+#scadaCanvas {
+  width: 100%;
+  height: 560px;
+  display: block;
+}
+
+small {
+  color: #92aac5;
+  display: block;
+  margin-top: 0.5rem;
+}
